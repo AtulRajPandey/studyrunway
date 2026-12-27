@@ -1,6 +1,8 @@
-from datetime import date, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 import pandas as pd
 import streamlit as st
+today = datetime.now(ZoneInfo(st.context.timezone or "Asia/Kolkata")).date()
 
 st.title("StudyRunway")
 st.caption("Missed a study day? Your plan rebuilds from today.")
@@ -8,7 +10,7 @@ tasks = st.session_state.setdefault("tasks", [])
 
 with st.form("add", clear_on_submit=True):
     name = st.text_input("Assignment")
-    due = st.date_input("Due date", min_value=date.today())
+    due = st.date_input("Due date", min_value=today)
     hours = st.number_input("Hours needed", 0.5, 100.0, 2.0)
     if st.form_submit_button("Add") and name:
         tasks.append({"name": name, "due": due, "hours": hours, "done": 0.0})
@@ -26,9 +28,9 @@ plan = {}
 for t in tasks:
     left = t["hours"] - t["done"]
     if left > 0:
-        days = max((t["due"] - date.today()).days, 1)
+        days = max((t["due"] - today).days, 1)
         for n in range(days):
-            day = date.today() + timedelta(days=n)
+            day = today + timedelta(days=n)
             plan[day] = plan.get(day, 0) + left / days
 
 limit = st.slider("Most hours I can study per day", 1, 12, 6)
