@@ -10,7 +10,7 @@ streamlit run app.py
 
 ## AI use
 
-Claude helped with the idea, plan and starter code.
+Claude helped with the idea, plan, most of the code and debugging.
 
 ## Live demo
 
