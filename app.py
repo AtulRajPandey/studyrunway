@@ -23,6 +23,13 @@ if tasks:
         worked = st.number_input("Hours completed", 0.0, 100.0, 1.0)
         if st.form_submit_button("Update plan"):
             tasks[i]["done"] = min(tasks[i]["done"] + worked, tasks[i]["hours"])
+if tasks:
+    with st.expander("Delete an assignment"):
+        d = st.selectbox("Choose one", range(len(tasks)),
+                         format_func=lambda n: tasks[n]["name"], key="delete_choice")
+        if st.button("Delete"):
+            tasks.pop(d)
+            st.rerun()
 
 plan = {}
 for t in tasks:
